@@ -65,7 +65,7 @@ def get_all_posts():
 def show_post(post_id):
     # TODO: Retrieve a BlogPost from the database based on the post_id
     requested_post = db.get_or_404(BlogPost,post_id)
-    print(requested_post.body)
+
     return render_template("post.html", post=requested_post)
 
 
