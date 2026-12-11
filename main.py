@@ -25,6 +25,7 @@ This will install the packages from the requirements.txt for this project.
 app = Flask(__name__)
 app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
 Bootstrap5(app)
+ckeditor = CKEditor(app)
 
 # CREATE DATABASE
 class Base(DeclarativeBase):
@@ -49,6 +50,14 @@ with app.app_context():
     db.create_all()
 
 
+class Blog_Form(FlaskForm):
+    title=StringField("The blog post title", validators=[DataRequired()])
+    subtitle=StringField("The blog post title", validators=[DataRequired()])
+    author=StringField("The blog post title", validators=[DataRequired()])
+    url_background_image=StringField("The blog post title", validators=[DataRequired()])
+    body=CKEditorField("The Blog Content", validators=[DataRequired()])
+    submit = SubmitField("Save")
+
 @app.route('/')
 def get_all_posts():
     # TODO: Query the database for all the posts. Convert the data to a python list.
@@ -70,6 +79,9 @@ def show_post(post_id):
 
 
 # TODO: add_new_post() to create a new blog post
+@app.route('/new_post')
+def make_post():
+
 
 # TODO: edit_post() to change an existing blog post
 
