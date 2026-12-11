@@ -51,11 +51,11 @@ with app.app_context():
 
 
 class Blog_Form(FlaskForm):
-    title=StringField("The blog post title", validators=[DataRequired()])
-    subtitle=StringField("The blog post title", validators=[DataRequired()])
-    author=StringField("The blog post title", validators=[DataRequired()])
-    url_background_image=StringField("The blog post title", validators=[DataRequired()])
-    body=CKEditorField("The Blog Content", validators=[DataRequired()])
+    title=StringField("Blog Post Title", validators=[DataRequired()])
+    subtitle=StringField("Subtitle", validators=[DataRequired()])
+    author=StringField("Your Name", validators=[DataRequired()])
+    url_blog_image=StringField("Blog Image URL", validators=[DataRequired()])
+    body=CKEditorField("Blog Content", validators=[DataRequired()])
     submit = SubmitField("Save")
 
 @app.route('/')
@@ -79,8 +79,15 @@ def show_post(post_id):
 
 
 # TODO: add_new_post() to create a new blog post
-@app.route('/new_post')
-def make_post():
+@app.route('/new_post', methods=["GET", "POST"])
+def add_post():
+    form=Blog_Form()
+    if form.validate_on_submit():
+        # 1. Create new BlogPost and save to db.session here
+
+        return redirect (url_for("get_all_posts"))
+    return render_template("make-post.html", form=form)
+
 
 
 # TODO: edit_post() to change an existing blog post
