@@ -103,6 +103,9 @@ def add_post():
 
 
 # TODO: edit_post() to change an existing blog post
+@app.route('/edit_post/<post_id>', methods=["GET","POST"])
+def edit-post(post_id):
+    pass
 
 # TODO: delete_post() to remove a blog post from the database
 
