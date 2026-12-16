@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for
+from flask import Flask, render_template, redirect, url_for, request
 from flask_bootstrap import Bootstrap5
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -81,6 +81,7 @@ def show_post(post_id):
 # TODO: add_new_post() to create a new blog post
 @app.route('/new_post', methods=["GET", "POST"])
 def add_post():
+    came_from=request.path
     form=Blog_Form()
     if form.validate_on_submit():
         # 1. Create new BlogPost and save to db.session here
@@ -98,13 +99,13 @@ def add_post():
         
 
         return redirect (url_for("get_all_posts"))
-    return render_template("make-post.html", form=form)
+    return render_template("make-post.html", form=form, origin=came_from)
 
 
 
 # TODO: edit_post() to change an existing blog post
 @app.route('/edit_post/<post_id>', methods=["GET","POST"])
-def edit-post(post_id):
+def edit_post(post_id):
     pass
 
 # TODO: delete_post() to remove a blog post from the database
